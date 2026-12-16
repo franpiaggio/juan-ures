@@ -143,6 +143,17 @@ html.inside,html.inside body{overflow:hidden;background:#181817}
 .miniBar{position:absolute;bottom:4%;left:5%;right:5%;height:11%;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;text-align:center;font:400 1.75cqw/1 Arial,sans-serif;letter-spacing:-.02em;color:#6b635b;border-top:1px solid #c9c3b9}
 .miniBar:before{content:'';position:absolute;top:-.1cqw;left:10%;width:1.5cqw;aspect-ratio:.92;background:#994529;border-radius:52% 48% 58% 42% / 31% 36% 64% 69%;transform:translate(-50%,-50%)}
 .miniBar span:first-child{color:#a14020}
+
+@font-face{font-family:Oficio;src:url('./oficio/instrument.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Oficio;src:url('./oficio/instrument-italic.woff2') format('woff2');font-style:italic;font-display:swap}
+.poster.oficioPoster{background:#1b1a17;color:#fbf9f3}
+.oficioPoster img{inset:12% 0 0 auto;width:62%;height:88%;object-position:50% 44%;mask-image:linear-gradient(to right,transparent,black 19%)}
+.oficioMenu{position:absolute;inset:0 0 88%;display:flex;align-items:center;justify-content:space-between;padding:0 4%;font:1.47cqw/1 Arial,sans-serif;letter-spacing:-.025em;border-bottom:1px solid #ffffff26}
+.oficioTitle{position:absolute;top:56%;left:2%;width:43%;transform:translateY(-50%);font:400 9.6cqw/1 Oficio,Georgia,serif;text-align:center;letter-spacing:-.046em}
+.oficioTitle i{color:#ffca83}
+.oficioTitle span{display:block;font:400 1.85cqw/1.25 Arial,sans-serif;margin-top:1.2cqw;letter-spacing:-.02em}
+.oficioTitle b{display:inline-block;font:400 1.49cqw/1.3 Arial,sans-serif;padding:1.05cqw 1.4cqw;margin:.95cqw .45cqw 0;border:1px solid #ffffff70;border-radius:.7cqw}
+.oficioTitle b:first-child{color:#201808;background:#ffca83;border-color:transparent}
 </style>
 </head>
 <body>
@@ -309,6 +320,14 @@ html.inside,html.inside body{overflow:hidden;background:#181817}
    <span class="poster instrumentPoster" aria-hidden="true"><img class="bg" src="./clasica/portada.webp?v=centro" loading="lazy" alt=""></span>
    <span class="label"><strong>Clásica</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
   </button>
+  <button class="proposal" data-open="oficio" aria-label="Abrir Oficio">
+   <span class="poster oficioPoster" aria-hidden="true">
+    <img src="./juan-ures.webp" loading="lazy" alt="">
+    <span class="oficioMenu"><span>Escuchar</span><span>Guitarras　 El Taller　 Clases de Luthería　 Música　 Historia</span><span>Contacto ↓</span></span>
+    <span class="oficioTitle">Juan <i>Ures</i><span>Luthier y músico en Buenos Aires</span><span><b>Ver guitarras ↓</b><b>▶　Ver el taller</b></span></span>
+   </span>
+   <span class="label"><strong>Oficio</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+  </button>
  </div>
 </main>
 <section id="work" hidden aria-label="Vista de la propuesta">
@@ -316,7 +335,7 @@ html.inside,html.inside body{overflow:hidden;background:#181817}
   <button id="home" aria-label="Volver al catálogo" title="Volver al catálogo"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Catálogo</span></button>
   <div class="switcher">
    <button id="prev" aria-label="Versión anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-   <select id="select" aria-label="Propuesta"><option value="original">Sillón original</option><option value="color">A todo color</option><option value="foco">En foco</option><option value="a">Blanco y negro</option><option value="rosa">Rosa</option><option value="despiece">Resonancia</option><option value="instrumentos">Instrumentos 3D</option><option value="clasica">Clásica</option></select>
+   <select id="select" aria-label="Propuesta"><option value="original">Sillón original</option><option value="color">A todo color</option><option value="foco">En foco</option><option value="a">Blanco y negro</option><option value="rosa">Rosa</option><option value="despiece">Resonancia</option><option value="instrumentos">Instrumentos 3D</option><option value="clasica">Clásica</option><option value="oficio">Oficio</option></select>
    <button id="next" aria-label="Versión siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <div class="tools">
@@ -357,7 +376,7 @@ const covers={"sofa":"__MEDIA_1__","portada":"__MEDIA_62__","juanO":"__MEDIA_26_
   if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
  }
  function open(key){
-  if(!list.includes(key)||(!templates[key]&&key!=='clasica'))return;
+  if(!list.includes(key)||(!templates[key]&&!['clasica','oficio'].includes(key)))return;
   linkTo(key);
   if(!active){scroll=window.scrollY;origin=document.activeElement}
   if(restore.parentNode!==work)bar(true);
@@ -370,8 +389,8 @@ const covers={"sofa":"__MEDIA_1__","portada":"__MEDIA_62__","juanO":"__MEDIA_26_
   frame.title=document.title;
   frame.allow='fullscreen; autoplay';
   frame.setAttribute('allowfullscreen','');
-  if(key==='clasica'){
-    frame.src='./clasica/';
+  if(key==='clasica'||key==='oficio'){
+    frame.src='./'+key+'/';
     frame.addEventListener('load',()=>{
       if(frame!==stage.firstElementChild)return;
       if($('#toolbar').hidden)bar(false);
