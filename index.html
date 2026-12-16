@@ -305,6 +305,10 @@ html.inside,html.inside body{overflow:hidden;background:#181817}
    <span class="poster instrumentPoster" aria-hidden="true"><img class="bg" data-cover="instrumentos" alt=""></span>
    <span class="label"><strong>Instrumentos 3D</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
   </button>
+  <button class="proposal" data-open="clasica" aria-label="Abrir Clásica">
+   <span class="poster instrumentPoster" aria-hidden="true"><img class="bg" src="./clasica/portada.webp" loading="lazy" alt=""></span>
+   <span class="label"><strong>Clásica</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+  </button>
  </div>
 </main>
 <section id="work" hidden aria-label="Vista de la propuesta">
@@ -312,7 +316,7 @@ html.inside,html.inside body{overflow:hidden;background:#181817}
   <button id="home" aria-label="Volver al catálogo" title="Volver al catálogo"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Catálogo</span></button>
   <div class="switcher">
    <button id="prev" aria-label="Versión anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-   <select id="select" aria-label="Propuesta"><option value="original">Sillón original</option><option value="color">A todo color</option><option value="foco">En foco</option><option value="a">Blanco y negro</option><option value="rosa">Rosa</option><option value="despiece">Resonancia</option><option value="instrumentos">Instrumentos 3D</option></select>
+   <select id="select" aria-label="Propuesta"><option value="original">Sillón original</option><option value="color">A todo color</option><option value="foco">En foco</option><option value="a">Blanco y negro</option><option value="rosa">Rosa</option><option value="despiece">Resonancia</option><option value="instrumentos">Instrumentos 3D</option><option value="clasica">Clásica</option></select>
    <button id="next" aria-label="Versión siguiente"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
   <div class="tools">
@@ -353,7 +357,7 @@ const covers={"sofa":"__MEDIA_1__","portada":"__MEDIA_62__","juanO":"__MEDIA_26_
   if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
  }
  function open(key){
-  if(!list.includes(key)||!templates[key])return;
+  if(!list.includes(key)||(!templates[key]&&key!=='clasica'))return;
   linkTo(key);
   if(!active){scroll=window.scrollY;origin=document.activeElement}
   if(restore.parentNode!==work)bar(true);
@@ -366,7 +370,17 @@ const covers={"sofa":"__MEDIA_1__","portada":"__MEDIA_62__","juanO":"__MEDIA_26_
   frame.title=document.title;
   frame.allow='fullscreen; autoplay';
   frame.setAttribute('allowfullscreen','');
-  frame.srcdoc=fill(templates[key]);
+  if(key==='clasica'){
+    frame.src='./clasica/';
+    frame.addEventListener('load',()=>{
+      if(frame!==stage.firstElementChild)return;
+      if($('#toolbar').hidden)bar(false);
+      restore.onclick=()=>bar(true);
+      frame.contentWindow.addEventListener('pagehide',()=>{
+        if(restore.ownerDocument===frame.contentDocument)work.append(restore);
+      },{once:true});
+    });
+  }else frame.srcdoc=fill(templates[key]);
   stage.replaceChildren(frame);
  }
  function close(){
